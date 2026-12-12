@@ -1,6 +1,6 @@
 # niri-dotfiles
 
-Personal dotfiles built around niri and noctalia.
+Personal dotfiles for my niri + noctalia setup.
 
 ## Setup
 ```bash
@@ -10,23 +10,35 @@ cd ~/.dotfiles
 # run setup script
 ./setup.sh
 
-# flags
-./setup.sh --dots   # dotfiles symlinks only
-./setup.sh --pkgs   # packages + dotfiles symlinks
+# or pass flags directly
+./setup.sh --dots   # dotfiles symlinks only 
+./setup.sh --pkgs   # packages (dnf + flatpak) + dotfiles symlinks
 ```
 
-## Usage 
+### What `setup.sh` will do:
 
-### Editing Configs
+1. - Installs RPM packages listed in `packages.txt` via `sudo dnf install`. 
+   - Adds the Flathub remote if missing, then installs Flatpaks listed in `flatpaks.txt` via `flatpak install`.
+
+2. Checks destination paths for existing non-symlink files or directories and moves them to `~/.dotfiles.bak/<timestamp>/` before linking.
+
+3. - Auto-discovers and symlinks all subdirectories in `.config/` to `~/.config/`.
+   - Symlinks executable scripts from `.local/bin/` to `~/.local/bin/`.
+   - Symlinks custom paths outside `.config` (e.g. `.local/share/noctalia`).
+   - Symlinks `~/.zshenv` to point `ZDOTDIR` to `~/.config/zsh`, cleaning up any legacy `~/.zshrc` or `~/.p10k.zsh` symlinks in `$HOME`.
+
+## Usage + Maintaining
+
+### Editing configs
 Configs in `~/.config/` are symlinks to `~/.dotfiles/.config/`.
 ```bash
 nvim ~/.config/niri/config.kdl
 # changes are tracked in ~/.dotfiles
 ```
 
-### Tracking New Configs
+### Tracking new configs
 
-#### Under `~/.config/` (auto-detected)
+#### Under `~/.config/` or `~/.local/bin` (auto-detected)
 ```bash
 # move config directory into dotfiles repo
 mv ~/.config/foo ~/.dotfiles/.config/
@@ -35,7 +47,7 @@ mv ~/.config/foo ~/.dotfiles/.config/
 ./install-dotfiles.sh
 ```
 
-#### Outside `~/.config/` (custom paths like `~/.gitconfig`)
+#### Outside auto-detected directories (custom paths like `~/.gitconfig`)
 ```bash
 # move file or directory into repo
 mv ~/.gitconfig ~/.dotfiles/.gitconfig
@@ -50,8 +62,8 @@ mv ~/.gitconfig ~/.dotfiles/.gitconfig
 ./install-dotfiles.sh
 ```
 
-### Adding Packages or Flatpaks
-- Append package name to `packages.txt` or Flathub ID to `flatpaks.txt`.
+### Adding packages or flatpaks
+- Append package name to `packages.txt` or flathub id to `flatpaks.txt`.
 - Re-run `./install-packages.sh`.
 
 <!--
@@ -60,7 +72,7 @@ mv ~/.gitconfig ~/.dotfiles/.gitconfig
 | ----- | ----- |
 | niri | window manager |
 | noctalia | desktop shell |
-| kitty | terminal |
+| ghostty | terminal |
 | zsh | shell |
 | rofi | launcher |
 | nvim | editor |
@@ -71,8 +83,6 @@ mv ~/.gitconfig ~/.dotfiles/.gitconfig
 
 ## Keybinds
 
-<kbd>Mod</kbd> + <kbd>/</kbd> to display hotkey overlay script.
+<kbd>Mod</kbd> + <kbd>/</kbd> to display hotkey overlay script. (needs rofi)
 
-## Wallpapers
 
-https://github.com/strob3/wallpapers
